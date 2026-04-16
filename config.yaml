@@ -1,0 +1,6 @@
+logging:
+  default:
+    level: info
+  loggers:
+    audit:
+      level: debug
