@@ -11,12 +11,7 @@
  * - 在 AppModule 中全局注册
  * - 自动处理所有 HTTP 响应和请求日志
  */
-import {
-  Injectable,
-  NestInterceptor,
-  ExecutionContext,
-  CallHandler,
-} from '@nestjs/common';
+import { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { map, tap, catchError } from 'rxjs/operators';
 import { Response } from 'express';
@@ -44,10 +39,7 @@ export class ResponseInterceptor implements NestInterceptor {
    * @param next - 下一个处理程序
    * @returns  Observable<ResponseBody | T>
    */
-  intercept(
-    context: ExecutionContext,
-    next: CallHandler,
-  ): Observable<ResponseBody | unknown> {
+  intercept(context: ExecutionContext, next: CallHandler): Observable<ResponseBody | unknown> {
     const response = context.switchToHttp().getResponse<Response>();
     const handler = context.getHandler();
 
@@ -96,14 +88,11 @@ export class ResponseInterceptor implements NestInterceptor {
         if (logContext) {
           const duration = Date.now() - logContext.startTime;
           const logger = LoggerFactory.getLogger('http');
-          logger.info(
-            `${logContext.method}-${logContext.path} - ${duration}ms`,
-            {
-              body: logContext.body,
-              query: logContext.query,
-              params: logContext.params,
-            },
-          );
+          logger.info(`${logContext.method}-${logContext.path} - ${duration}ms`, {
+            body: logContext.body,
+            query: logContext.query,
+            params: logContext.params,
+          });
         }
       }),
       catchError((err) => {
@@ -111,14 +100,11 @@ export class ResponseInterceptor implements NestInterceptor {
         if (logContext) {
           const duration = Date.now() - logContext.startTime;
           const logger = LoggerFactory.getLogger('http');
-          logger.error(
-            `${logContext.method}-${logContext.path} - ${duration}ms - ${err.message}`,
-            {
-              body: logContext.body,
-              query: logContext.query,
-              params: logContext.params,
-            },
-          );
+          logger.error(`${logContext.method}-${logContext.path} - ${duration}ms - ${err.message}`, {
+            body: logContext.body,
+            query: logContext.query,
+            params: logContext.params,
+          });
         }
         throw err;
       }),
@@ -126,10 +112,7 @@ export class ResponseInterceptor implements NestInterceptor {
         // 响应封装逻辑
         // 1. 非 JSON Content-Type → 跳过封装
         const contentType = response.getHeader('content-type');
-        if (
-          contentType &&
-          !String(contentType).includes('application/json')
-        ) {
+        if (contentType && !String(contentType).includes('application/json')) {
           return data;
         }
 

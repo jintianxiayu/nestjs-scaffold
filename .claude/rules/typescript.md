@@ -263,7 +263,7 @@ const something = require('./module');
 ```
 
 ### 7.2 导入排序
-分组排序：外部库 → 内部模块 → 相对路径，组间空行分隔。
+分组排序：内置模块 → 外部库 → 相对路径，组间空行分隔。
 
 ```typescript
 import express from 'express';
@@ -306,7 +306,7 @@ export default class Calculator {}
 ## 8. 注释规范
 
 ### 8.1 使用 JSDoc 注释公共 API
-所有导出的函数、类、接口应有 JSDoc 注释。
+所有导出的函数、类、接口应有 JSDoc 注释，且需紧邻注释的目标（若目标有装饰器的话需在第一个装饰器上面）。
 
 ```typescript
 /**

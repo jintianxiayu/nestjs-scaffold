@@ -11,6 +11,7 @@
  * - 配置全局中间件
  */
 import { NestFactory } from '@nestjs/core';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { createValidationPipe } from './common/validation/validation.pipe';
 import { AllExceptionsFilter } from './common/exception/all-exceptions.filter';
@@ -34,6 +35,16 @@ async function bootstrap() {
 
   // 全局注册异常过滤器
   app.useGlobalFilters(new AllExceptionsFilter());
+
+  // 配置 Swagger API 文档
+  const swaggerOptions = new DocumentBuilder()
+    .setTitle('NestJS Scaffold API')
+    .setDescription('API 文档，包含认证、账号、店铺、验证码等功能模块')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+  const swaggerDocument = SwaggerModule.createDocument(app, swaggerOptions);
+  SwaggerModule.setup('api/docs', app, swaggerDocument);
 
   await app.listen(port);
 

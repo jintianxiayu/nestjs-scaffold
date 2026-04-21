@@ -27,8 +27,6 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017';
 const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'nestjs_scaffold';
 
 @Module({
-  imports: [
-    MongooseModule.forRoot(`${MONGODB_URI}/${MONGODB_DB_NAME}`),
-  ],
+  imports: [MongooseModule.forRoot(`${MONGODB_URI}/${MONGODB_DB_NAME}`)],
 })
 export class DatabaseModule {}

@@ -61,9 +61,7 @@ function getCallerInfo(): string {
       const funcName = frame.getFunctionName() || '';
 
       // 检查是否应该跳过
-      const shouldSkip = skipPatterns.some(pattern =>
-        filename.includes(pattern) || funcName.includes(pattern)
-      );
+      const shouldSkip = skipPatterns.some((pattern) => filename.includes(pattern) || funcName.includes(pattern));
 
       if (shouldSkip) {
         continue;
@@ -95,7 +93,7 @@ const logFormat = winston.format.combine(
 
     // 过滤掉 loggerName、caller、traceId，只保留业务数据
     const filteredMeta = Object.keys(meta)
-      .filter(k => !['loggerName', 'caller', 'traceId'].includes(k))
+      .filter((k) => !['loggerName', 'caller', 'traceId'].includes(k))
       .reduce((obj, k) => ({ ...obj, [k]: meta[k as keyof typeof meta] }), {} as Record<string, unknown>);
 
     const metaStr = Object.keys(filteredMeta).length ? JSON.stringify(filteredMeta) : '';
@@ -197,9 +195,7 @@ export class LoggerService {
       level,
       format: logFormat,
       defaultMeta: { loggerName },
-      transports: [
-        new winston.transports.Console(),
-      ],
+      transports: [new winston.transports.Console()],
     });
   }
 }

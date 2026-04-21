@@ -10,14 +10,7 @@
  * - 在 AppModule 中全局注册
  * - 统一处理所有 HTTP 响应中发生的异常
  */
-import {
-  ExceptionFilter,
-  Catch,
-  ArgumentsHost,
-  HttpException,
-  HttpStatus,
-  Inject,
-} from '@nestjs/common';
+import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus, Inject } from '@nestjs/common';
 import { Response } from 'express';
 import { BusinessException } from './business.exception';
 import { getErrorCodeByStatus, ErrorMessages } from './error-codes';
@@ -60,9 +53,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message =
         typeof exceptionResponse === 'string'
           ? exceptionResponse
-          : (exceptionResponse as { message?: string }).message ||
-            ErrorMessages[code] ||
-            '未知错误';
+          : (exceptionResponse as { message?: string }).message || ErrorMessages[code] || '未知错误';
     } else {
       // 未知异常：返回 500 错误
       code = 50000;

@@ -9,16 +9,8 @@
  * - 开发阶段验证各个模块是否正常工作
  * - 集成测试使用
  */
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Query,
-  HttpCode,
-  HttpStatus,
-  OnModuleInit,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Query, HttpCode, HttpStatus, OnModuleInit } from '@nestjs/common';
+import { IsString, IsInt, IsEmail, MinLength } from 'class-validator';
 import { LoggerFactory } from '../common/logger/logger.factory';
 import { BusinessException } from '../common/exception/business.exception';
 import { ErrorCodes } from '../common/exception/error-codes';
@@ -26,8 +18,14 @@ import { NoRequestLog } from '../common/request-log/request-log.decorator';
 import * as winston from 'winston';
 
 export class CreateUserDto {
+  @IsString()
+  @MinLength(2)
   name!: string;
+
+  @IsInt()
   age!: number;
+
+  @IsEmail()
   email!: string;
 }
 

@@ -15,6 +15,9 @@ import { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'crypto';
 import { tracingStorage } from './tracing.storage';
 
+/** traceId 请求头名称 */
+const TRACE_ID_HEADER = 'x-trace-id';
+
 /**
  * TracingMiddleware 类
  * 实现 NestJS 中间件接口
@@ -31,7 +34,7 @@ export class TracingMiddleware implements NestMiddleware {
    */
   use(request: Request, response: Response, next: NextFunction): void {
     // 从请求头提取 traceId，如果不存在则生成 uuid
-    const traceId = (request.headers['x-trace-id'] as string) || randomUUID();
+    const traceId = (request.headers[TRACE_ID_HEADER] as string) || randomUUID();
 
     // 将 traceId 存储到 AsyncLocalStorage
     // 这样在同一个异步调用链中都可以通过 tracingStorage.getStore() 获取
