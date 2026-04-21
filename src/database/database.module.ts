@@ -18,15 +18,9 @@ import { MongooseModule } from '@nestjs/mongoose';
  * MongoDB 连接 URI
  * 从环境变量 MONGODB_URI 读取
  */
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017';
-
-/**
- * MongoDB 数据库名称
- * 从环境变量 MONGODB_DB_NAME 读取
- */
-const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'nestjs_scaffold';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://root:root@localhost:27017/nestjs_scaffold?authSource=admin&replicaSet=my_replSet';
 
 @Module({
-  imports: [MongooseModule.forRoot(`${MONGODB_URI}/${MONGODB_DB_NAME}`)],
+  imports: [MongooseModule.forRoot(MONGODB_URI)],
 })
 export class DatabaseModule {}
